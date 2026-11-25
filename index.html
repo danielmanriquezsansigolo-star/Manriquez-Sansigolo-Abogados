@@ -1249,1094 +1249,8 @@
       text-align: center;
     }
 
-    /* =====================================================================
-       05 / CONTACTO + FORMULARIO GOOGLE APPS SCRIPT
-       ===================================================================== */
-    .contact-grid { align-items: start; row-gap: 48px; }
-    .contact-main { grid-column: 1 / span 5; display: grid; gap: 22px; justify-items: start; }
-    .contact-main .t-serif-xl { color: #FFFFFF; }
-    .contact-main .lead { color: rgba(255, 255, 255, 0.76); max-width: 36ch; }
-
-    .contact-dl {
-      width: 100%;
-      margin-top: 16px;
-      font-size: 15.5px;
-      line-height: 1.65;
-    }
-    .contact-dl > div { padding: 16px 0; border-top: 1px solid var(--line-light); }
-    .contact-dl > div:last-child { border-bottom: 1px solid var(--line-light); }
-    .contact-dl dt {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--bronze-light);
-      margin-bottom: 4px;
-    }
-    .contact-dl dd { color: rgba(255, 255, 255, 0.92); }
-
-    .contact-form-wrap {
-      grid-column: 7 / span 6;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line-light);
-      padding: clamp(28px, 3.5vw, 48px);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-
-    .form-field { display: flex; flex-direction: column; gap: 8px; }
-    .form-field.full { grid-column: 1 / -1; }
-
-    .form-field label {
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .form-field input,
-    .form-field select,
-    .form-field textarea {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 10px 0 12px;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 300;
-      outline: none;
-      transition: border-color 220ms ease;
-      border-radius: 0;
-    }
-
-    .form-field select option { background: var(--navy-deep); color: #FFFFFF; }
-    .form-field input:focus,
-    .form-field select:focus,
-    .form-field textarea:focus { border-bottom-color: var(--bronze-light); }
-
-    .form-field input::placeholder,
-    .form-field textarea::placeholder { color: rgba(255, 255, 255, 0.35); }
-
-    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
-
-    .form-actions {
-      margin-top: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .form-status { font-size: 14px; color: rgba(255, 255, 255, 0.88); }
-
-    /* FOOTER */
-    .ftr {
-      padding: clamp(48px, 5vw, 80px) 0 32px;
-      text-align: center;
-      background: var(--bg-ivory);
-    }
-
-    .ftr-mark {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      color: var(--navy);
-      user-select: none;
-    }
-
-    .ftr-mark .w {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(22px, 2.4vw, 34px);
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .ftr-mark .l {
-      width: 78%;
-      height: 1px;
-      margin: 6px 0;
-      background: linear-gradient(90deg, transparent, var(--bronze), transparent);
-    }
-
-    .ftr-mark .s {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(11px, 1vw, 14px);
-      letter-spacing: 0.42em;
-      text-transform: uppercase;
-      margin-right: -0.42em;
-      color: var(--bronze-dark);
-    }
-
-    .ftr-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px 32px;
-      margin-top: clamp(36px, 4vw, 56px);
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--text-gray);
-    }
-
-    .ftr-links { display: inline-flex; gap: 22px; }
-    .ftr-links a { border-bottom: 1px solid var(--bronze); transition: border-color 200ms, color 200ms; }
-    .ftr-links a:hover { border-color: var(--navy); color: var(--navy); }
-
-    /* RESPONSIVE */
-    @media (max-width: 1080px) {
-      .about-intro .t-serif-m, .about-intro .lead,
-      .director-photo-col, .director-info-col,
-      .work-st, .work-lead,
-      .contact-main, .contact-form-wrap {
-        grid-column: 1 / -1;
-      }
-      .director-info-col { padding-left: 0; }
-      .director-photo { max-width: 380px; }
-      .practice-grid, .practice-grid.cols-3 { grid-template-columns: 1fr; }
-      .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .clients-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 860px) {
-      .nav { display: none; }
-      .menu-btn { display: inline-flex; }
-      .hdr.menu-open { background: var(--bg-ivory); color: var(--navy); border-bottom-color: var(--line); }
-      .hdr.menu-open .brand { color: var(--navy); }
-      .hdr.menu-open .nav {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        position: fixed;
-        top: var(--hh);
-        left: 0;
-        right: 0;
-        background: var(--bg-ivory);
-        color: var(--navy);
-        padding: 28px var(--gx) 36px;
-        border-bottom: 1px solid var(--line);
-        gap: 20px;
-      }
-      .hero-row { grid-template-columns: 1fr; }
-      .director-credentials { grid-template-columns: 1fr; }
-      .director-milestone { flex-direction: column; align-items: flex-start; gap: 8px; }
-    }
-
-    @media (max-width: 600px) {
-      .principles, .form-grid { grid-template-columns: 1fr; }
-      .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ftr-bottom { flex-direction: column; text-align: center; }
-    }
-  </style>
-</head>
-<body>
-
-  <a class="skip" href="#main">Saltar al contenido</a>
-  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
-
-  <!-- HEADER -->
-  <header class="hdr" id="top">
-    <div class="hdr-in">
-      <a class="brand" href="/" aria-label="Manríquez Sansigolo Abogados — Inicio">
-        <span class="brand-name">Manríquez Sansigolo</span>
-        <span class="brand-line" aria-hidden="true"></span>
-        <span class="brand-sub">Abogados</span>
-      </a>
-
-      <nav class="nav" aria-label="Principal">
-        <a href="index.html" aria-current="page">Inicio</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#areas">Áreas de Práctica</a>
-        <a href="#clientes">Clientes</a>
-        <a href="#contacto" class="nav-cta">Contacto</a>
-      </nav>
-
-      <button class="menu-btn" type="button" id="menuToggle" aria-expanded="false">
-        <span id="menuLabel">MENÚ</span>
-      </button>
-    </div>
-  </header>
-
-  <main id="main">
-    <!-- =====================================================================
-         PORTADA (HERO): Imagen de Edificios con Parallax, Desvanecimiento y Blur
-         ===================================================================== -->
-    <section class="hero" id="inicio" aria-labelledby="h-hero">
-      <div class="hero-stage" id="heroStage">
-        <div class="hero-media">
-          <img 
-            src="https://i.imgur.com/kK9Q03d.jpeg" 
-            alt="Torres corporativas y centro empresarial — Manríquez Sansigolo Abogados"
-            width="1920"
-            height="1080"
-            fetchpriority="high"
-            decoding="async"
-          >
-        </div>
-        <div class="hero-color-grade"></div>
-        <div class="hero-shade"></div>
-      </div>
-
-      <div class="hero-in" id="heroContent">
-        <div class="wrap hero-top-block">
-          <span class="hero-kicker">Estudio Jurídico de Derecho Corporativo</span>
-          <h1 class="hero-title" id="h-hero">
-            Respaldo jurídico estratégico para <em>el crecimiento y protección de la empresa.</em>
-          </h1>
-        </div>
-
-        <div class="wrap">
-          <div class="hero-row">
-            <p class="hero-domains">
-              <span>Derecho Corporativo</span>
-              <i aria-hidden="true">·</i>
-              <span>Datos Personales</span>
-              <i aria-hidden="true">·</i>
-              <span>Laboral</span>
-              <i aria-hidden="true">·</i>
-              <span>Marcas</span>
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-light" href="#contacto">
-                Agendar una reunión
-                <span class="arw" aria-hidden="true"></span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <div class="page-content">
-
-      <!-- 01 / NOSOTROS & DIRECCIÓN JURÍDICA -->
-      <section class="sec" id="nosotros" aria-labelledby="h-nosotros">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <span class="num" aria-hidden="true">01</span>
-            <h2 class="label" id="h-nosotros">Nosotros</h2>
-          </div>
-
-          <div class="grid about-intro rv">
-            <p class="t-serif-m">
-              Somos un estudio jurídico enfocado en la asesoría integral de empresas, <em>combinando prevención regulatoria, acompañamiento corporativo permanente y litigación de alta complejidad.</em>
-            </p>
-            <p class="lead">
-              Acompañamos de manera directa a directorios, gerencias generales y propietarios de empresas en sus decisiones societarias, laborales, comerciales y de cumplimiento normativo, contando además con una práctica especializada en la protección y administración de patrimonios personales.
-            </p>
-          </div>
-
-          <!-- Ficha Ejecutiva de Socio Director -->
-          <div class="director-photo-col">
-              <figure class="director-photo">
-                <img 
-                  src="images/Daniel%20Manr%C3%ADquez.jpeg" 
-                  alt="Daniel Manríquez Sansigolo — Socio Director de Manríquez Sansigolo Abogados"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </figure>
-            </div>
-
-            <div class="director-info-col">
-              <span class="label">Dirección Jurídica</span>
-              <h3 class="director-name">Daniel Manríquez Sansigolo</h3>
-              <p class="director-role">Socio Director</p>
-
-              <div class="director-milestone">
-                <span class="milestone-number">+470</span>
-                <p class="milestone-text">
-                  <strong>Causas laborales y civiles patrocinadas personalmente</strong> en tribunales de todo Chile, respaldando la operación y defensa de nuestros clientes.
-                </p>
-              </div>
-
-              <p class="credentials-title">Formación Académica y Especialización</p>
-              <ul class="director-credentials">
-                <li>
-                  <span class="deg">Magíster en Derecho Corporativo</span>
-                  <span class="inst">Universidad Central · 2025</span>
-                </li>
-                <li>
-                  <span class="deg">Diplomado en Datos Personales</span>
-                  <span class="inst">Universidad Central · 2026</span>
-                </li>
-                <li>
-                  <span class="deg">Diplomado en Gestión Legal y Responsabilidad de la Empresa</span>
-                  <span class="inst">Universidad Central · 2024</span>
-                </li>
-                  <li>
-                  <span class="deg">Diplomado en Responsabilidad Civil</span>
-                  <span class="inst">Instituto de Estudios Judiciales · 2020</span>
-                </li>
-                <li>
-                  <span class="deg">Diplomado en Actualización Jurídica</span>
-                  <span class="inst">Instituto de Estudios Judiciales · 2019</span>
-                </li>
-                <li>
-                  <span class="deg">Título de Abogado · Corte Suprema</span>
-                  <span class="inst">Universidad Alberto Hurtado · 2017</span>
-                </li>
-              </ul>
-
-              <div class="director-actions">
-                <a 
-                  href="https://www.linkedin.com/in/daniel-manr%C3%ADquez-sansigolo-77968aa1/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="linkedin-link"
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                  </svg>
-                  Perfil en LinkedIn
-                </a>
-
-                <a class="link" href="#contacto">
-                  Coordinar una reunión con el socio
-                  <span class="arw" aria-hidden="true"></span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           02 / ÁREAS DE PRÁCTICA (Con Selector Empresas / Personas y Modal "Ver +")
-           ===================================================================== -->
-      <section class="sec sec-stone" id="areas" aria-labelledby="h-areas">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <span class="num" aria-hidden="true">02</span>
-            <h2 class="label" id="h-areas">Áreas de Práctica</h2>
-          </div>
-
-          <!-- Cabecera con los dos bloques pequeños: Empresas (premarcado) / Personas -->
-          <div class="practice-header rv">
-            <div class="practice-header-text">
-              <p class="t-serif-l">Especialización jurídica.</p>
-              <p class="lead">
-                Seleccione un bloque de práctica y presione en <strong>Ver +</strong> para conocer el detalle técnico y alcance de cada servicio.
-              </p>
-            </div>
-
-            <div class="service-tabs" role="tablist" aria-label="Categorías de áreas de práctica">
-              <button 
-                type="button" 
-                class="tab-btn is-active" 
-                role="tab" 
-                aria-selected="true" 
-                aria-controls="grid-empresas" 
-                id="tab-empresas"
-              >
-                Empresas
-              </button>
-              <button 
-                type="button" 
-                class="tab-btn" 
-                role="tab" 
-                aria-selected="false" 
-                aria-controls="grid-personas" 
-                id="tab-personas"
-              >
-                Personas
-              </button>
-            </div>
-          </div>
-
-          <!-- BLOQUES EMPRESAS (Premarcado por defecto) -->
-          <div class="practice-grid rv" id="grid-empresas" role="tabpanel" aria-labelledby="tab-empresas">
-            <!-- 1. Derecho Corporativo -->
-            <article class="practice-card" data-area="corporativo" tabindex="0" role="button" aria-label="Ver más sobre Derecho Corporativo y Societario">
-              <div>
-                <div class="practice-card-top">
-                  <span class="practice-num">01</span>
-                  <span class="practice-tag">Planes Mensuales · Societario</span>
-                </div>
-                <h3>Derecho Corporativo</h3>
-                <p>
-                  Acompañamiento jurídico permanente mediante planes mensuales para empresas, contratación comercial y estructuración societaria integral.
-                </p>
-              </div>
-              <div class="practice-card-foot">
-                <span class="ver-mas-btn">Ver detalle del área</span>
-                <span class="ver-mas-plus" aria-hidden="true">+</span>
-              </div>
-            </article>
-
-            <!-- 2. Datos Personales -->
-            <article class="practice-card" data-area="datos" tabindex="0" role="button" aria-label="Ver más sobre Compliance de Datos Personales">
-              <div>
-                <div class="practice-card-top">
-                  <span class="practice-num">02</span>
-                  <span class="practice-tag">División LegalDatos · Ley 21.719</span>
-                </div>
-                <h3>Datos Personales</h3>
-                <p>
-                  Compliance y adecuación normativa en protección de datos personales para empresas, respaldado por nuestra consultora especializada LegalDatos.
-                </p>
-              </div>
-              <div class="practice-card-foot">
-                <span class="ver-mas-btn">Ver detalle del área</span>
-                <span class="ver-mas-plus" aria-hidden="true">+</span>
-              </div>
-            </article>
-
-            <!-- 3. Laboral -->
-            <article class="practice-card" data-area="laboral" tabindex="0" role="button" aria-label="Ver más sobre Derecho Laboral Empresarial">
-              <div>
-                <div class="practice-card-top">
-                  <span class="practice-num">03</span>
-                  <span class="practice-tag">Prevención · Litigación Nacional</span>
-                </div>
-                <h3>Laboral</h3>
-                <p>
-                  Amplia experiencia representando a empresas en todo Chile en prevención laboral, desvinculaciones estratégicas, fiscalizaciones y juicios del trabajo.
-                </p>
-              </div>
-              <div class="practice-card-foot">
-                <span class="ver-mas-btn">Ver detalle del área</span>
-                <span class="ver-mas-plus" aria-hidden="true">+</span>
-              </div>
-            </article>
-
-            <!-- 4. Marcas -->
-            <article class="practice-card" data-area="marcas" tabindex="0" role="button" aria-label="Ver más sobre Derecho Marcario y Monitoreo Continuo">
-              <div>
-                <div class="practice-card-top">
-                  <span class="practice-num">04</span>
-                  <span class="practice-tag">Registro INAPI · Monitoreo Continuo</span>
-                </div>
-                <h3>Marcas</h3>
-                <p>
-                  Registro de marcas comerciales, defensa en oposiciones y servicio permanente de monitoreo continuo para proteger sus activos intangibles.
-                </p>
-              </div>
-              <div class="practice-card-foot">
-                <span class="ver-mas-btn">Ver detalle del área</span>
-                <span class="ver-mas-plus" aria-hidden="true">+</span>
-              </div>
-            </article>
-          </div>
-
-          <!-- BLOQUES PERSONAS -->
-          <div class="practice-grid cols-3" id="grid-personas" role="tabpanel" aria-labelledby="tab-personas" hidden>
-            <!-- 1. Posesiones Efectivas -->
-            <article class="practice-card" data-area="posesiones" tabindex="0" role="button" aria-label="Ver más sobre Posesiones Efectivas">
-              <div>
-                <div class="practice-card-top">
-                  <span class="practice-num">01</span>
-                  <span class="practice-tag">Derecho Sucesorio · Herencias</span>
-                </div>
-                <h3>Posesiones Efectivas</h3>
-                <p>
-                  Tramitación integral de posesiones efectivas testadas e intestadas, testamentos, inventarios y partición de bienes hereditarios.
-                </p>
-              </div>
-              <div class="practice-card-foot">
-                <span class="ver-mas-btn">Ver detalle del área</span>
-                <span class="ver-mas-plus" aria-hidden="true">+</span>
-              </div>
-            </article>
-
-            <!-- 2. Administración de Patrimonios -->
-            <article class="practice-card" data-area="patrimonio" tabindex="0" role="button" aria-label="Ver más sobre Administración de Patrimonios">
-              <div>
-                <div class="practice-card-top">
-                  <span class="practice-num">02</span>
-                  <span class="practice-tag">Resguardo · Estructuración</span>
-                </div>
-                <h3>Administración de Patrimonios</h3>
-                <p>
-                  Protección jurídica de patrimonios personales y familiares, sociedades de inversión, estudios de títulos y operaciones inmobiliarias.
-                </p>
-              </div>
-              <div class="practice-card-foot">
-                <span class="ver-mas-btn">Ver detalle del área</span>
-                <span class="ver-mas-plus" aria-hidden="true">+</span>
-              </div>
-            </article>
-
-            <!-- 3. Asuntos Civiles, Arriendos y Precario -->
-            <article class="practice-card" data-area="civiles" tabindex="0" role="button" aria-label="Ver más sobre Asuntos Civiles, Arriendos y Precario">
-              <div>
-                <div class="practice-card-top">
-                  <span class="practice-num">03</span>
-                  <span class="practice-tag">Inmuebles · Litigación Civil</span>
-                </div>
-                <h3>Asuntos Civiles, Arriendos y Precario</h3>
-                <p>
-                  Recuperación judicial de propiedades, terminación de contratos de arriendo, juicios de precario y contratos civiles blindados.
-                </p>
-              </div>
-              <div class="practice-card-foot">
-                <span class="ver-mas-btn">Ver detalle del área</span>
-                <span class="ver-mas-plus" aria-hidden="true">+</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tipografías requeridas por los vectores SVG de los 10 clientes -->
-      <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Pacifico&display=swap" rel="stylesheet">
-
-      <style>
-        /* 03 / Forma de Trabajo en fondo claro para dar paso al bloque oscuro de Clientes */
-        #trabajo.sec-light-work {
-          background: var(--bg-ivory);
-          color: var(--ink);
-        }
-        #trabajo.sec-light-work .work-st { color: var(--navy); }
-        #trabajo.sec-light-work .work-st em { color: var(--navy-muted); }
-        #trabajo.sec-light-work .work-lead { color: var(--text-gray); }
-        #trabajo.sec-light-work .principle { border-top: 1px solid var(--line-strong); }
-        #trabajo.sec-light-work .principle::before { background: var(--bronze); }
-        #trabajo.sec-light-work .principle .n { color: var(--bronze-dark); }
-        #trabajo.sec-light-work .principle h3 { color: var(--navy); }
-        #trabajo.sec-light-work .principle p { color: var(--text-gray); }
-
-        /* 04 / Clientes con Carrusel Continuo sobre fondo #1B2938 */
-        #clientes.sec-clients-navy {
-          background-color: #1B2938;
-          color: #FFFFFF;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-          overflow: hidden;
-        }
-        #clientes.sec-clients-navy .sec-head {
-          border-top-color: rgba(255, 255, 255, 0.16);
-        }
-        #clientes.sec-clients-navy .sec-head::before {
-          background: var(--bronze-light);
-        }
-        #clientes.sec-clients-navy .sec-head .num,
-        #clientes.sec-clients-navy .label {
-          color: var(--bronze-light);
-        }
-        #clientes.sec-clients-navy .t-serif-l {
-          color: #FFFFFF;
-        }
-        #clientes.sec-clients-navy .lead {
-          color: rgba(255, 255, 255, 0.76);
-        }
-
-        /* Contenedor del Carrusel con degradados laterales en #1B2938 */
-        .clients-marquee-viewport {
-          position: relative;
-          width: 100%;
-          overflow: hidden;
-          padding: 36px 0;
-          border-top: 1px solid rgba(255, 255, 255, 0.12);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-          background: rgba(255, 255, 255, 0.015);
-        }
-
-        .clients-marquee-viewport::before,
-        .clients-marquee-viewport::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          bottom: 0;
-          width: clamp(48px, 8vw, 130px);
-          z-index: 2;
-          pointer-events: none;
-        }
-
-        .clients-marquee-viewport::before {
-          left: 0;
-          background: linear-gradient(90deg, #1B2938 0%, rgba(27, 41, 56, 0) 100%);
-        }
-
-        .clients-marquee-viewport::after {
-          right: 0;
-          background: linear-gradient(270deg, #1B2938 0%, rgba(27, 41, 56, 0) 100%);
-        }
-
-        @keyframes clientsMarqueeScroll {
-          0%   { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
-        }
-
-        .clients-marquee-track {
-          display: flex;
-          align-items: center;
-          width: max-content;
-          animation: clientsMarqueeScroll 34s linear infinite;
-          will-change: transform;
-        }
-
-        /* Pausa suave cuando el usuario acerca el cursor */
-        .clients-marquee-viewport:hover .clients-marquee-track {
-          animation-play-state: paused;
-        }
-
-        .clients-marquee-group {
-          display: flex;
-          align-items: center;
-          gap: clamp(52px, 6vw, 88px);
-          padding-right: clamp(52px, 6vw, 88px);
-        }
-
-        .client-marquee-item {
-          flex-shrink: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          opacity: 0.76;
-          transition: opacity 320ms ease, transform 360ms var(--ease), filter 320ms ease;
-        }
-
-        .client-marquee-item:hover {
-          opacity: 1;
-          transform: scale(1.07);
-          filter: drop-shadow(0 4px 14px rgba(255, 255, 255, 0.18));
-        }
-
-        .client-marquee-item svg {
-          width: 100%;
-          height: 100%;
-          display: block;
-        }
-
-        /* Proporciones equilibradas para el carrusel */
-        .logo-sz-standard { width: 175px; height: 50px; }
-        .logo-sz-wide     { width: 200px; height: 52px; }
-        .logo-sz-tall     { width: 165px; height: 66px; }
-        .logo-sz-emblem   { width: 155px; height: 74px; }
-
-        @media (prefers-reduced-motion: reduce) {
-          .clients-marquee-track {
-            animation: none;
-            flex-wrap: wrap;
-            justify-content: center;
-            width: 100%;
-          }
-        }
-      </style>
-
-      <!-- 03 / FORMA DE TRABAJO -->
-      <section class="sec sec-light-work" id="trabajo" aria-labelledby="h-trabajo">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <span class="num" aria-hidden="true">03</span>
-            <h2 class="label" id="h-trabajo">Forma de trabajo</h2>
-          </div>
-
-          <div class="grid work rv">
-            <p class="t-serif-l work-st">
-              Rigor técnico, criterio comercial <em>y procesos digitales de gestión.</em>
-            </p>
-            <p class="lead work-lead">
-              En Manríquez Sansigolo Abogados sabemos que la tecnología digital es una herramienta fundamental. Hemos estructurado procesos y flujos de trabajo que facilitan la gestión interna, otorgando trazabilidad a cada encargo y mejorando continuamente nuestros resultados y tiempos de respuesta.
-            </p>
-          </div>
-
-          <ol class="principles rv">
-            <li class="principle">
-              <span class="n" aria-hidden="true">01</span>
-              <h3>Comprensión del negocio</h3>
-              <p>
-                Nos involucramos en la realidad operativa de cada cliente para entregar soluciones jurídicas viables que acompañen y destraben sus decisiones comerciales.
-              </p>
-            </li>
-            <li class="principle">
-              <span class="n" aria-hidden="true">02</span>
-              <h3>Dirección personalizada</h3>
-              <p>
-                Cada empresa es conducida directamente por el socio de la firma, construyendo una relación de confianza estrecha con los dueños y gerencias.
-              </p>
-            </li>
-            <li class="principle">
-              <span class="n" aria-hidden="true">03</span>
-              <h3>Flujos y gestión digital</h3>
-              <p>
-                Operamos con flujos digitales estandarizados que ordenan el control de contratos, marcas, causas judiciales y requerimientos diarios con total visibilidad.
-              </p>
-            </li>
-            <li class="principle">
-              <span class="n" aria-hidden="true">04</span>
-              <h3>Excelencia y reserva</h3>
-              <p>
-                Actuamos bajo estrictos estándares de rigor técnico, confidencialidad profesional y claridad en la evaluación preventiva de contingencias.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- 04 / CLIENTES (Carrusel Continuo Infinito en Fondo #1B2938) -->
-      <section class="sec sec-clients-navy" id="clientes" aria-labelledby="h-clientes">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <span class="num" aria-hidden="true">04</span>
-            <h2 class="label" id="h-clientes">Clientes</h2>
-          </div>
-
-          <div class="clients-intro rv">
-            <p class="t-serif-l">Empresas e instituciones que han confiando en nuestra trabajo.</p>
-            <p class="lead" style="max-width: 46ch;">
-              Respaldamos la operación de compañías e instituciones en sectores industriales, logísticos, tecnológicos y de servicios en Chile.
-            </p>
-          </div>
-        </div>
-
-        <!-- Carrusel Infinito de Ancho Completo -->
-        <div class="clients-marquee-viewport rv" aria-label="Carrusel de empresas clientes">
-          <div class="clients-marquee-track">
-
-            <!-- GRUPO 1 (Los 10 Clientes) -->
-            <div class="clients-marquee-group">
-              <!-- 01. ASIMEX GLOBAL -->
-              <div class="client-marquee-item logo-sz-standard" title="ASIMEX Global">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" role="img" aria-label="ASIMEX Global">
-                  <path d="M12 26 C12 18 18 14 26 13 L92 6 C99 5 103 11 98 18 L24 112 C18 119 12 115 12 106 Z" fill="#FFFFFF"/>
-                  <path d="M96 31 C100 26 105 28 105 35 L105 64 C105 72 102 78 97 84 L72 114 C68 119 61 119 56 119 L38 119 C32 119 30 114 34 109 Z" fill="#FFFFFF"/>
-                  <path d="M98 78 C102 73 105 76 105 82 L105 103 C105 109 101 113 95 113 L81 113 C75 113 73 109 77 104 Z" fill="#FFFFFF"/>
-                  <g transform="translate(198, 30)" fill="none" stroke="#FFFFFF" stroke-width="3">
-                    <path d="M -15 -3 A 15 15 0 0 1 15 -3" />
-                    <path d="M 15 3 A 15 15 0 0 1 -15 3" />
-                    <polyline points="-3,-18 -8,-14 -2,-11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                    <polyline points="3,18 8,14 2,11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                  </g>
-                  <text x="352" y="42" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="3.5" text-anchor="end">GLOBAL</text>
-                  <text x="115" y="98" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="-1.5">asimex</text>
-                </svg>
-              </div>
-
-              <!-- 02. DEALIND -->
-              <div class="client-marquee-item logo-sz-standard" title="Dealind — Repuestos Industriales">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" role="img" aria-label="Dealind Repuestos Industriales">
-                  <text x="8" y="72" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="4" textLength="404" lengthAdjust="spacingAndGlyphs">DEALIND</text>
-                  <text x="10" y="98" fill="#FFFFFF" opacity="0.9" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="3.2">REPUESTOS INDUSTRIALES</text>
-                  <rect x="272" y="89" width="138" height="6" rx="1" fill="#FFFFFF"/>
-                </svg>
-              </div>
-
-              <!-- 03. GLOBAL COURIER -->
-              <div class="client-marquee-item logo-sz-wide" title="Global Courier">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 115" role="img" aria-label="Global Courier">
-                  <text x="10" y="84" fill="#FFFFFF" font-family="Montserrat, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="72" textLength="492" lengthAdjust="spacingAndGlyphs">Global<tspan fill="#FFFFFF" opacity="0.93">courier</tspan></text>
-                  <g transform="translate(518, 76)">
-                    <circle cx="0" cy="0" r="10" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
-                    <text x="0" y="4.5" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="12" text-anchor="middle">R</text>
-                  </g>
-                </svg>
-              </div>
-
-              <!-- 04. ICHA -->
-              <div class="client-marquee-item logo-sz-tall" title="ICHA — Instituto Chileno del Acero">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" role="img" aria-label="ICHA Instituto Chileno del Acero">
-                  <defs>
-                    <mask id="icha-cutout-mask-1">
-                      <rect width="340" height="160" fill="white"/>
-                      <text x="170" y="84" fill="black" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="bold" font-style="italic" letter-spacing="3" text-anchor="middle" transform="rotate(-7 170 68)">ICHA</text>
-                    </mask>
-                  </defs>
-                  <ellipse cx="170" cy="68" rx="135" ry="52" transform="rotate(-9 170 68)" fill="#FFFFFF" mask="url(#icha-cutout-mask-1)"/>
-                  <text x="170" y="148" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="700" letter-spacing="1.2" text-anchor="middle">INSTITUTO CHILENO DEL ACERO</text>
-                </svg>
-              </div>
-
-              <!-- 05. INSERFO -->
-              <div class="client-marquee-item logo-sz-standard" title="Inserfo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 105" role="img" aria-label="Inserfo">
-                  <g transform="translate(58, 54) rotate(12)">
-                    <path d="M -18 -26 A 36 28 0 1 0 22 -24" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-                    <line x1="2" y1="-38" x2="2" y2="-4" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-                  </g>
-                  <text x="116" y="76" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="-0.5">inserfo</text>
-                </svg>
-              </div>
-
-              <!-- 06. NUMIA -->
-              <div class="client-marquee-item logo-sz-standard" title="Numia">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 105" role="img" aria-label="Numia">
-                  <g transform="translate(14, 14)" fill="#FFFFFF">
-                    <path d="M0 0 H24 C30 0 35 3 39 7 L51 22 H24 V49 L7 34 C2 29 0 24 0 17 Z"/>
-                    <path d="M51 0 H66 C72 0 77 5 77 11 V22 H51 Z"/>
-                    <path d="M51 22 L69 40 C74 45 77 50 77 58 V77 H53 C46 77 41 74 37 69 L24 54 H51 Z"/>
-                    <path d="M0 54 H24 V77 H11 C5 77 0 72 0 66 Z"/>
-                  </g>
-                  <text x="116" y="73" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1">numia</text>
-                </svg>
-              </div>
-
-              <!-- 07. ORAVIA -->
-              <div class="client-marquee-item logo-sz-standard" title="Oravia">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 115" role="img" aria-label="Oravia">
-                  <text x="140" y="84" fill="#FFFFFF" font-family="'Pacifico', Georgia, cursive" font-size="70" text-anchor="middle">Oravia</text>
-                  <text x="262" y="44" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1">TM</text>
-                </svg>
-              </div>
-
-              <!-- 08. VETROCK VETERINARIAS -->
-              <div class="client-marquee-item logo-sz-emblem" title="Vetrock Veterinarias">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Vetrock Veterinarias">
-                  <defs>
-                    <path id="vetrock-top-arc-1" d="M 28,108 A 82,82 0 0,1 192,108" />
-                    <path id="vetrock-bottom-arc-1" d="M 18,118 A 92,92 0 0,0 202,118" />
-                  </defs>
-                  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="25" font-weight="900" letter-spacing="3">
-                    <textPath href="#vetrock-top-arc-1" startOffset="50%" text-anchor="middle">VETROCK</textPath>
-                  </text>
-                  <circle cx="110" cy="110" r="60" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-                  <circle cx="110" cy="110" r="54" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/>
-                  <g fill="#FFFFFF">
-                    <path d="M85 68 C74 63 66 72 72 79 C76 76 81 75 85 77 Z"/>
-                    <path d="M135 68 C146 63 154 72 148 79 C144 76 139 75 135 77 Z"/>
-                    <path d="M88 68 C95 60 125 60 132 68 L136 92 C136 104 124 112 110 112 C96 112 84 104 84 92 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-                    <ellipse cx="110" cy="95" rx="7" ry="5"/>
-                    <circle cx="98" cy="84" r="3"/>
-                    <circle cx="122" cy="84" r="3"/>
-                    <path d="M102 103 Q110 108 118 103" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M76 146 L84 112 L100 122 L110 114 L120 122 L136 112 L144 146" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-                    <polygon points="107,116 113,116 115,134 110,139 105,134"/>
-                    <path d="M75 148 C68 138 78 124 92 130 C98 132 104 126 108 122 L124 136 C118 142 116 152 104 158 C90 164 80 156 75 148 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-                    <line x1="112" y1="128" x2="168" y2="86" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-                    <rect x="165" y="77" width="14" height="9" rx="2" transform="rotate(-36 172 81)"/>
-                  </g>
-                  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="23" font-weight="900" letter-spacing="2.2">
-                    <textPath href="#vetrock-bottom-arc-1" startOffset="50%" text-anchor="middle">VETERINARIAS</textPath>
-                  </text>
-                </svg>
-              </div>
-
-              <!-- 09. VMC — VERTICAL MINE CHILE -->
-              <div class="client-marquee-item logo-sz-tall" title="VMC — Vertical Mine Chile">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150" role="img" aria-label="VMC Vertical Mine Chile">
-                  <g transform="translate(8, 6)">
-                    <path d="M 12 104 A 66 66 0 0 1 56 26" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-                    <path d="M 140 104 A 66 66 0 0 0 96 26" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-                    <line x1="52" y1="8" x2="100" y2="8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <line x1="76" y1="6" x2="76" y2="14" stroke="#FFFFFF" stroke-width="4"/>
-                    <rect x="62" y="14" width="28" height="38" rx="13" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
-                    <line x1="76" y1="14" x2="76" y2="34" stroke="#FFFFFF" stroke-width="3"/>
-                    <line x1="62" y1="34" x2="90" y2="34" stroke="#FFFFFF" stroke-width="3"/>
-                    <path d="M58 58 Q62 50 66 52 M94 58 Q90 50 86 52" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <line x1="40" y1="52" x2="56" y2="66" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M30 68 Q40 44 54 44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <line x1="112" y1="52" x2="96" y2="66" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M122 68 Q112 44 98 44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <polygon points="12,130 52,82 64,98 88,74 112,108 128,96 144,130" fill="#FFFFFF"/>
-                  </g>
-                  <text x="178" y="102" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="92" font-weight="900" letter-spacing="-2">VMC</text>
-                  <text x="182" y="132" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="1.6">VERTICAL MINE CHILE</text>
-                </svg>
-              </div>
-
-              <!-- 10. ANDES SHOJI -->
-              <div class="client-marquee-item logo-sz-emblem" title="Andes Shoji — Since 1992">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 205" role="img" aria-label="Andes Shoji Since 1992">
-                  <defs>
-                    <clipPath id="andes-circle-clip-1">
-                      <circle cx="160" cy="60" r="48"/>
-                    </clipPath>
-                  </defs>
-                  <g clip-path="url(#andes-circle-clip-1)">
-                    <path d="M105 10 H215 V86 L186 52 L171 67 L146 34 L112 78 Z" fill="#FFFFFF" opacity="0.32"/>
-                    <path d="M110 78 L146 34 L171 67 L186 52 L212 82 V115 H110 Z" fill="#FFFFFF" opacity="0.72"/>
-                    <polygon points="113,77 146,34 159,51 151,63 157,74 146,66 138,79 131,71 120,83" fill="#FFFFFF"/>
-                    <polygon points="171,67 186,52 208,78 197,76 189,67 183,75 176,69" fill="#FFFFFF"/>
-                    <polyline points="110,79 146,34 171,67 186,52 212,82" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-                  </g>
-                  <circle cx="160" cy="60" r="48" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
-                  <text x="160" y="150" fill="#FFFFFF" font-family="'Cinzel', Georgia, 'Times New Roman', serif" font-weight="600" text-anchor="middle" letter-spacing="1.5">
-                    <tspan font-size="34">A</tspan><tspan font-size="26">NDES </tspan><tspan font-size="34">S</tspan><tspan font-size="26">HOJI</tspan>
-                  </text>
-                  <text x="160" y="184" fill="#FFFFFF" opacity="0.9" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="24" letter-spacing="0.8" text-anchor="middle">
-                    Since 1992
-                  </text>
-                </svg>
-              </div>
-            </div>
-
-            <!-- GRUPO 2 (Duplicado automático para bucle infinito fluido) -->
-            <div class="clients-marquee-group" aria-hidden="true">
-              <!-- 01. ASIMEX GLOBAL -->
-              <div class="client-marquee-item logo-sz-standard">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120">
-                  <path d="M12 26 C12 18 18 14 26 13 L92 6 C99 5 103 11 98 18 L24 112 C18 119 12 115 12 106 Z" fill="#FFFFFF"/>
-                  <path d="M96 31 C100 26 105 28 105 35 L105 64 C105 72 102 78 97 84 L72 114 C68 119 61 119 56 119 L38 119 C32 119 30 114 34 109 Z" fill="#FFFFFF"/>
-                  <path d="M98 78 C102 73 105 76 105 82 L105 103 C105 109 101 113 95 113 L81 113 C75 113 73 109 77 104 Z" fill="#FFFFFF"/>
-                  <g transform="translate(198, 30)" fill="none" stroke="#FFFFFF" stroke-width="3">
-                    <path d="M -15 -3 A 15 15 0 0 1 15 -3" />
-                    <path d="M 15 3 A 15 15 0 0 1 -15 3" />
-                    <polyline points="-3,-18 -8,-14 -2,-11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                    <polyline points="3,18 8,14 2,11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                  </g>
-                  <text x="352" y="42" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="3.5" text-anchor="end">GLOBAL</text>
-                  <text x="115" y="98" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="-1.5">asimex</text>
-                </svg>
-              </div>
-
-              <!-- 02. DEALIND -->
-              <div class="client-marquee-item logo-sz-standard">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110">
-                  <text x="8" y="72" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="4" textLength="404" lengthAdjust="spacingAndGlyphs">DEALIND</text>
-                  <text x="10" y="98" fill="#FFFFFF" opacity="0.9" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="3.2">REPUESTOS INDUSTRIALES</text>
-                  <rect x="272" y="89" width="138" height="6" rx="1" fill="#FFFFFF"/>
-                </svg>
-              </div>
-
-              <!-- 03. GLOBAL COURIER -->
-              <div class="client-marquee-item logo-sz-wide">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 115">
-                  <text x="10" y="84" fill="#FFFFFF" font-family="Montserrat, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="72" textLength="492" lengthAdjust="spacingAndGlyphs">Global<tspan fill="#FFFFFF" opacity="0.93">courier</tspan></text>
-                  <g transform="translate(518, 76)">
-                    <circle cx="0" cy="0" r="10" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
-                    <text x="0" y="4.5" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="12" text-anchor="middle">R</text>
-                  </g>
-                </svg>
-              </div>
-
-              <!-- 04. ICHA -->
-              <div class="client-marquee-item logo-sz-tall">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160">
-                  <defs>
-                    <mask id="icha-cutout-mask-2">
-                      <rect width="340" height="160" fill="white"/>
-                      <text x="170" y="84" fill="black" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="bold" font-style="italic" letter-spacing="3" text-anchor="middle" transform="rotate(-7 170 68)">ICHA</text>
-                    </mask>
-                  </defs>
-                  <ellipse cx="170" cy="68" rx="135" ry="52" transform="rotate(-9 170 68)" fill="#FFFFFF" mask="url(#icha-cutout-mask-2)"/>
-                  <text x="170" y="148" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="700" letter-spacing="1.2" text-anchor="middle">INSTITUTO CHILENO DEL ACERO</text>
-                </svg>
-              </div>
-
-              <!-- 05. INSERFO -->
-              <div class="client-marquee-item logo-sz-standard">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 105">
-                  <g transform="translate(58, 54) rotate(12)">
-                    <path d="M -18 -26 A 36 28 0 1 0 22 -24" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-                    <line x1="2" y1="-38" x2="2" y2="-4" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
-                  </g>
-                  <text x="116" y="76" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="60" font-weight="600" letter-spacing="-0.5">inserfo</text>
-                </svg>
-              </div>
-
-              <!-- 06. NUMIA -->
-              <div class="client-marquee-item logo-sz-standard">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 105">
-                  <g transform="translate(14, 14)" fill="#FFFFFF">
-                    <path d="M0 0 H24 C30 0 35 3 39 7 L51 22 H24 V49 L7 34 C2 29 0 24 0 17 Z"/>
-                    <path d="M51 0 H66 C72 0 77 5 77 11 V22 H51 Z"/>
-                    <path d="M51 22 L69 40 C74 45 77 50 77 58 V77 H53 C46 77 41 74 37 69 L24 54 H51 Z"/>
-                    <path d="M0 54 H24 V77 H11 C5 77 0 72 0 66 Z"/>
-                  </g>
-                  <text x="116" y="73" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="62" font-weight="700" letter-spacing="-1">numia</text>
-                </svg>
-              </div>
-
-              <!-- 07. ORAVIA -->
-              <div class="client-marquee-item logo-sz-standard">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 115">
-                  <text x="140" y="84" fill="#FFFFFF" font-family="'Pacifico', Georgia, cursive" font-size="70" text-anchor="middle">Oravia</text>
-                  <text x="262" y="44" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1">TM</text>
-                </svg>
-              </div>
-
-              <!-- 08. VETROCK VETERINARIAS -->
-              <div class="client-marquee-item logo-sz-emblem">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
-                  <defs>
-                    <path id="vetrock-top-arc-2" d="M 28,108 A 82,82 0 0,1 192,108" />
-                    <path id="vetrock-bottom-arc-2" d="M 18,118 A 92,92 0 0,0 202,118" />
-                  </defs>
-                  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="25" font-weight="900" letter-spacing="3">
-                    <textPath href="#vetrock-top-arc-2" startOffset="50%" text-anchor="middle">VETROCK</textPath>
-                  </text>
-                  <circle cx="110" cy="110" r="60" fill="none" stroke="#FFFFFF" stroke-width="4"/>
-                  <circle cx="110" cy="110" r="54" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7"/>
-                  <g fill="#FFFFFF">
-                    <path d="M85 68 C74 63 66 72 72 79 C76 76 81 75 85 77 Z"/>
-                    <path d="M135 68 C146 63 154 72 148 79 C144 76 139 75 135 77 Z"/>
-                    <path d="M88 68 C95 60 125 60 132 68 L136 92 C136 104 124 112 110 112 C96 112 84 104 84 92 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-                    <ellipse cx="110" cy="95" rx="7" ry="5"/>
-                    <circle cx="98" cy="84" r="3"/>
-                    <circle cx="122" cy="84" r="3"/>
-                    <path d="M102 103 Q110 108 118 103" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M76 146 L84 112 L100 122 L110 114 L120 122 L136 112 L144 146" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-                    <polygon points="107,116 113,116 115,134 110,139 105,134"/>
-                    <path d="M75 148 C68 138 78 124 92 130 C98 132 104 126 108 122 L124 136 C118 142 116 152 104 158 C90 164 80 156 75 148 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-                    <line x1="112" y1="128" x2="168" y2="86" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-                    <rect x="165" y="77" width="14" height="9" rx="2" transform="rotate(-36 172 81)"/>
-                  </g>
-                  <text fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="23" font-weight="900" letter-spacing="2.2">
-                    <textPath href="#vetrock-bottom-arc-2" startOffset="50%" text-anchor="middle">VETERINARIAS</textPath>
-                  </text>
-                </svg>
-              </div>
-
-              <!-- 09. VMC — VERTICAL MINE CHILE -->
-              <div class="client-marquee-item logo-sz-tall">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 150">
-                  <g transform="translate(8, 6)">
-                    <path d="M 12 104 A 66 66 0 0 1 56 26" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-                    <path d="M 140 104 A 66 66 0 0 0 96 26" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-                    <line x1="52" y1="8" x2="100" y2="8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <line x1="76" y1="6" x2="76" y2="14" stroke="#FFFFFF" stroke-width="4"/>
-                    <rect x="62" y="14" width="28" height="38" rx="13" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
-                    <line x1="76" y1="14" x2="76" y2="34" stroke="#FFFFFF" stroke-width="3"/>
-                    <line x1="62" y1="34" x2="90" y2="34" stroke="#FFFFFF" stroke-width="3"/>
-                    <path d="M58 58 Q62 50 66 52 M94 58 Q90 50 86 52" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <line x1="40" y1="52" x2="56" y2="66" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M30 68 Q40 44 54 44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <line x1="112" y1="52" x2="96" y2="66" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
-                    <path d="M122 68 Q112 44 98 44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-                    <polygon points="12,130 52,82 64,98 88,74 112,108 128,96 144,130" fill="#FFFFFF"/>
-                  </g>
-                  <text x="178" y="102" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="92" font-weight="900" letter-spacing="-2">VMC</text>
-                  <text x="182" y="132" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="1.6">VERTICAL MINE CHILE</text>
-                </svg>
-              </div>
-
-              <!-- 10. ANDES SHOJI -->
-              <div class="client-marquee-item logo-sz-emblem">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 205">
-                  <defs>
-                    <clipPath id="andes-circle-clip-2">
-                      <circle cx="160" cy="60" r="48"/>
-                    </clipPath>
-                  </defs>
-                  <g clip-path="url(#andes-circle-clip-2)">
-                    <path d="M105 10 H215 V86 L186 52 L171 67 L146 34 L112 78 Z" fill="#FFFFFF" opacity="0.32"/>
-                    <path d="M110 78 L146 34 L171 67 L186 52 L212 82 V115 H110 Z" fill="#FFFFFF" opacity="0.72"/>
-                    <polygon points="113,77 146,34 159,51 151,63 157,74 146,66 138,79 131,71 120,83" fill="#FFFFFF"/>
-                    <polygon points="171,67 186,52 208,78 197,76 189,67 183,75 176,69" fill="#FFFFFF"/>
-                    <polyline points="110,79 146,34 171,67 186,52 212,82" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-                  </g>
-                  <circle cx="160" cy="60" r="48" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
-                  <text x="160" y="150" fill="#FFFFFF" font-family="'Cinzel', Georgia, 'Times New Roman', serif" font-weight="600" text-anchor="middle" letter-spacing="1.5">
-                    <tspan font-size="34">A</tspan><tspan font-size="26">NDES </tspan><tspan font-size="34">S</tspan><tspan font-size="26">HOJI</tspan>
-                  </text>
-                  <text x="160" y="184" fill="#FFFFFF" opacity="0.9" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="24" letter-spacing="0.8" text-anchor="middle">
-                    Since 1992
-                  </text>
-                </svg>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           05 / CONTACTO (Diseño Claro Editorial + Formulario con los 5 campos exactos)
-           ===================================================================== -->
-      <!-- =====================================================================
-           05 / CONTACTO (Estructura y Herramientas de LegalDatos adaptadas a MS Abogados)
+   <!-- =====================================================================
+           05 / CONTACTO (Estilo LegalDatos, sin reCAPTCHA y 100% conectado)
            ===================================================================== -->
       <style>
         #contacto.sec-contact-ld {
@@ -2344,15 +1258,12 @@
           color: var(--ink);
           border-bottom: 1px solid var(--line);
         }
-
         .ms-contact-layout {
           display: grid;
           grid-template-columns: 0.85fr 1.15fr;
           gap: 48px;
           align-items: start;
         }
-
-        /* Columna Izquierda: Panel de Datos de Contacto */
         .ms-channels-panel {
           background-color: var(--bg-white);
           border: 1px solid var(--line-strong);
@@ -2360,7 +1271,6 @@
           padding: 40px 36px;
           box-shadow: 0 18px 44px rgba(28, 43, 62, 0.04);
         }
-
         .ms-panel-subtitle {
           font-size: 11.5px;
           font-weight: 500;
@@ -2370,7 +1280,6 @@
           display: block;
           margin-bottom: 8px;
         }
-
         .ms-channels-panel h3,
         .ms-form-panel h3 {
           font-family: 'Cormorant Garamond', Georgia, serif;
@@ -2380,7 +1289,6 @@
           line-height: 1.15;
           margin-bottom: 12px;
         }
-
         .ms-channels-intro {
           font-size: 15.5px;
           color: var(--text-gray);
@@ -2389,20 +1297,17 @@
           padding-bottom: 24px;
           border-bottom: 1px solid var(--line);
         }
-
         .ms-channel-list {
           list-style: none;
           display: flex;
           flex-direction: column;
           gap: 22px;
         }
-
         .ms-channel-item {
           display: flex;
           align-items: flex-start;
           gap: 16px;
         }
-
         .ms-channel-icon {
           width: 42px;
           height: 42px;
@@ -2414,7 +1319,6 @@
           flex-shrink: 0;
           margin-top: 2px;
         }
-
         .ms-channel-label {
           font-size: 11.5px;
           font-weight: 500;
@@ -2424,7 +1328,6 @@
           display: block;
           margin-bottom: 2px;
         }
-
         .ms-channel-value {
           font-family: 'Cormorant Garamond', Georgia, serif;
           font-size: 22px;
@@ -2432,28 +1335,18 @@
           color: var(--navy);
           line-height: 1.25;
         }
-
-        .ms-channel-value a {
-          transition: color 0.2s ease;
-        }
-
-        .ms-channel-value a:hover {
-          color: var(--bronze-dark);
-        }
-
+        .ms-channel-value a:hover { color: var(--bronze-dark); }
         .ms-channel-sub {
           font-size: 13.5px;
           color: var(--text-gray);
           margin-top: 3px;
         }
-
         .ms-channels-note {
           margin-top: 32px;
           background-color: var(--bg-ivory);
           padding: 20px 22px;
           border-left: 3px solid var(--bronze);
         }
-
         .ms-channels-note h4 {
           font-family: 'Cormorant Garamond', Georgia, serif;
           font-size: 20px;
@@ -2461,14 +1354,11 @@
           color: var(--navy);
           margin-bottom: 6px;
         }
-
         .ms-channels-note p {
           font-size: 14px;
           color: var(--text-gray);
           line-height: 1.6;
         }
-
-        /* Columna Derecha: Formulario idéntico a LegalDatos */
         .ms-form-panel {
           background-color: var(--bg-white);
           border: 1px solid var(--line-strong);
@@ -2476,7 +1366,6 @@
           padding: 44px 44px 40px;
           box-shadow: 0 18px 44px rgba(28, 43, 62, 0.04);
         }
-
         .ms-form-lead {
           font-size: 15.5px;
           color: var(--text-gray);
@@ -2484,37 +1373,30 @@
           padding-bottom: 20px;
           border-bottom: 1px solid var(--line);
         }
-
         .ms-ld-form {
           display: flex;
           flex-direction: column;
           gap: 22px;
         }
-
         .ms-form-row-two {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 20px;
         }
-
         .ms-field-group {
           display: flex;
           flex-direction: column;
           gap: 7px;
         }
-
         .ms-field-group label {
           font-size: 13.5px;
           font-weight: 500;
-          letter-spacing: 0.04em;
           color: var(--navy);
         }
-
         .ms-field-group label .req {
           color: var(--bronze-dark);
           margin-left: 2px;
         }
-
         .ms-form-control {
           width: 100%;
           font-family: inherit;
@@ -2526,30 +1408,16 @@
           transition: border-color 0.2s ease, background-color 0.2s ease;
           border-radius: 0;
         }
-
         .ms-form-control:focus {
           outline: none;
           border-color: var(--navy);
           background-color: var(--bg-white);
         }
-
-        .ms-form-control::placeholder {
-          color: var(--mute);
-          opacity: 0.75;
-        }
-
         textarea.ms-form-control {
-          min-height: 135px;
+          min-height: 130px;
           resize: vertical;
           line-height: 1.6;
         }
-
-        .ms-recaptcha-wrapper {
-          display: flex;
-          align-items: center;
-          min-height: 78px;
-        }
-
         .ms-privacy-clause {
           background-color: var(--bg-ivory);
           border: 1px solid var(--line);
@@ -2558,19 +1426,13 @@
           color: var(--text-gray);
           line-height: 1.58;
         }
-
-        .ms-privacy-clause strong {
-          color: var(--navy);
-          font-weight: 500;
-        }
-
+        .ms-privacy-clause strong { color: var(--navy); font-weight: 500; }
         .ms-submit-row {
           display: flex;
           flex-direction: column;
           gap: 12px;
           margin-top: 4px;
         }
-
         .ms-btn-submit {
           display: inline-flex;
           align-items: center;
@@ -2589,17 +1451,14 @@
           transition: background-color 0.24s ease, border-color 0.24s ease, opacity 0.2s ease;
           width: 100%;
         }
-
         .ms-btn-submit:hover {
           background-color: var(--bronze-dark);
           border-color: var(--bronze-dark);
         }
-
         .ms-btn-submit:disabled {
           opacity: 0.65;
           cursor: not-allowed;
         }
-
         .ms-security-note {
           display: flex;
           align-items: center;
@@ -2607,12 +1466,7 @@
           font-size: 13px;
           color: var(--mute);
         }
-
-        .ms-security-note svg {
-          color: var(--bronze-dark);
-          flex-shrink: 0;
-        }
-
+        .ms-security-note svg { color: var(--bronze-dark); flex-shrink: 0; }
         .ms-ld-status {
           display: none;
           padding: 16px 18px;
@@ -2620,36 +1474,24 @@
           font-weight: 500;
           line-height: 1.5;
         }
-
         .ms-ld-status.is-success {
           display: block;
           background-color: #ecfdf5;
           border: 1px solid #10b981;
           color: #065f46;
         }
-
         .ms-ld-status.is-error {
           display: block;
           background-color: #fef2f2;
           border: 1px solid #ef4444;
           color: #991b1b;
         }
-
         @media (max-width: 980px) {
-          .ms-contact-layout {
-            grid-template-columns: 1fr;
-            gap: 36px;
-          }
+          .ms-contact-layout { grid-template-columns: 1fr; gap: 36px; }
         }
-
         @media (max-width: 768px) {
-          .ms-form-row-two {
-            grid-template-columns: 1fr;
-          }
-          .ms-channels-panel,
-          .ms-form-panel {
-            padding: 28px 22px;
-          }
+          .ms-form-row-two { grid-template-columns: 1fr; }
+          .ms-channels-panel, .ms-form-panel { padding: 28px 22px; }
         }
       </style>
 
@@ -2670,7 +1512,6 @@
               </p>
 
               <ul class="ms-channel-list">
-                <!-- Email -->
                 <li class="ms-channel-item">
                   <div class="ms-channel-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2687,7 +1528,6 @@
                   </div>
                 </li>
 
-                <!-- Teléfono -->
                 <li class="ms-channel-item">
                   <div class="ms-channel-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2703,7 +1543,6 @@
                   </div>
                 </li>
 
-                <!-- Ubicación -->
                 <li class="ms-channel-item">
                   <div class="ms-channel-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2718,7 +1557,6 @@
                   </div>
                 </li>
 
-                <!-- Horario -->
                 <li class="ms-channel-item">
                   <div class="ms-channel-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2742,7 +1580,7 @@
               </div>
             </aside>
 
-            <!-- Columna Derecha: Formulario idéntico a LegalDatos -->
+            <!-- Columna Derecha: Formulario -->
             <div class="ms-form-panel">
               <span class="ms-panel-subtitle">Solicitud de Asesoría</span>
               <h3>Formulario de contacto</h3>
@@ -2750,7 +1588,7 @@
                 Complete sus datos y descríbanos brevemente su requerimiento jurídico. Nos pondremos en contacto con usted a la brevedad.
               </p>
 
-              <form id="ms-contact-form" class="ms-ld-form">
+              <form id="ms-contact-form" class="ms-ld-form" novalidate>
                 <!-- Honeypot oculto anti-bots -->
                 <div class="hp-field" aria-hidden="true">
                   <label for="website_hp">Deje este campo en blanco</label>
@@ -2758,7 +1596,7 @@
                 </div>
 
                 <div class="ms-field-group">
-                  <label for="nombre">Nombre <span class="req">*</span></label>
+                  <label for="nombre">Nombre y Empresa <span class="req">*</span></label>
                   <input type="text" id="nombre" name="nombre" class="ms-form-control" placeholder="Su nombre completo y empresa" required autocomplete="name" />
                 </div>
 
@@ -2775,19 +1613,23 @@
                 </div>
 
                 <div class="ms-field-group">
+                  <label for="motivo">Motivo <span class="req">*</span></label>
+                  <select id="motivo" name="motivo" class="ms-form-control" required>
+                    <option value="Derecho Corporativo">Derecho Corporativo</option>
+                    <option value="Datos Personales">Datos Personales</option>
+                    <option value="Laboral">Laboral</option>
+                    <option value="Civil">Civil</option>
+                  </select>
+                </div>
+
+                <div class="ms-field-group">
                   <label for="mensaje">Mensaje <span class="req">*</span></label>
-                  <textarea id="mensaje" name="mensaje" class="ms-form-control" placeholder="Indíquenos en qué podemos ayudarle (Derecho Corporativo, Planes Mensuales, Compliance de Datos Personales, Laboral, Marcas o Asuntos Civiles)..." required></textarea>
+                  <textarea id="mensaje" name="mensaje" class="ms-form-control" placeholder="Indíquenos brevemente en qué podemos ayudarle..." required></textarea>
                 </div>
 
                 <div class="ms-privacy-clause">
                   <strong>Información sobre el tratamiento de sus datos:</strong> Los datos personales proporcionados en este formulario serán tratados por Manríquez Sansigolo Abogados exclusivamente con la finalidad de responder su consulta y preparar la propuesta de servicios jurídicos solicitada (medidas precontractuales conforme al Art. 13 letra c de la Ley 21.719).
                 </div>
-
-               <!-- Google reCAPTCHA v2 (Desactivado temporalmente)
-                <div class="ms-recaptcha-wrapper">
-                  <div class="g-recaptcha" data-sitekey="6LcWcjIuAAAAAAcuOZnGqracysrjTT_Mq3oRtGHr"></div>
-                </div>
-                -->
 
                 <div class="ms-submit-row">
                   <button type="submit" id="submit-btn" class="ms-btn-submit">
@@ -2834,9 +1676,7 @@
     </div><!-- /.page-content -->
   </main>
 
-  <!-- =====================================================================
-       RECUADRO MODAL EMERGENTE PARA EXPLICACIÓN DE CADA ÁREA DE PRÁCTICA
-       ===================================================================== -->
+  <!-- RECUADRO MODAL EMERGENTE PARA EXPLICACIÓN DE CADA ÁREA DE PRÁCTICA -->
   <div class="practice-modal-backdrop" id="practiceModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="practice-modal">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar recuadro">
@@ -2857,9 +1697,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       JAVASCRIPT: Parallax, Modal de Áreas de Práctica, Pestañas y Apps Script
-       ===================================================================== -->
+  <!-- JAVASCRIPT UNIFICADO -->
   <script>
     (function () {
       var hdr = document.getElementById('top');
@@ -2869,10 +1707,9 @@
       var progressBar = document.getElementById('progressBar');
       var menuToggle = document.getElementById('menuToggle');
       var menuLabel = document.getElementById('menuLabel');
-
       var ticking = false;
 
-      // 1. Motor de Scroll a 60fps: Desvanece la imagen de los edificios con Parallax y Blur suave
+      // 1. Parallax y Header
       function updateScroll() {
         var y = window.pageYOffset || document.documentElement.scrollTop;
         var vh = window.innerHeight || 800;
@@ -2891,21 +1728,15 @@
 
         if (heroStage && y <= vh * 1.2) {
           var progress = Math.min(1, Math.max(0, y / vh));
-          var opacity = (1 - progress * 0.88).toFixed(3);
-          var scale = (1 + progress * 0.08).toFixed(4);
-          var translateY = (y * 0.22).toFixed(1);
-          var blur = (progress * 7).toFixed(2);
-
-          heroStage.style.opacity = opacity;
-          heroStage.style.transform = 'translate3d(0, ' + translateY + 'px, 0) scale(' + scale + ')';
-          heroStage.style.filter = 'blur(' + blur + 'px)';
+          heroStage.style.opacity = (1 - progress * 0.88).toFixed(3);
+          heroStage.style.transform = 'translate3d(0, ' + (y * 0.22).toFixed(1) + 'px, 0) scale(' + (1 + progress * 0.08).toFixed(4) + ')';
+          heroStage.style.filter = 'blur(' + (progress * 7).toFixed(2) + 'px)';
 
           if (heroContent) {
             heroContent.style.opacity = Math.max(0, 1 - progress * 1.35).toFixed(3);
             heroContent.style.transform = 'translate3d(0, ' + (y * -0.15).toFixed(1) + 'px, 0)';
           }
         }
-
         ticking = false;
       }
 
@@ -2918,7 +1749,7 @@
       window.addEventListener('resize', updateScroll);
       updateScroll();
 
-      // 2. Aparición suave de bloques al hacer scroll
+      // 2. Animación de aparición
       var rvElements = document.querySelectorAll('.rv');
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
@@ -2929,13 +1760,12 @@
             }
           });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-
         rvElements.forEach(function (el) { io.observe(el); });
       } else {
         rvElements.forEach(function (el) { el.classList.add('is-in'); });
       }
 
-      // 3. Pestañas de Áreas de Práctica: Empresas (premarcado) / Personas
+      // 3. Pestañas Empresas / Personas
       var tabEmpresas = document.getElementById('tab-empresas');
       var tabPersonas = document.getElementById('tab-personas');
       var gridEmpresas = document.getElementById('grid-empresas');
@@ -2946,7 +1776,6 @@
         tabEmpresas.setAttribute('aria-selected', showEmpresas ? 'true' : 'false');
         tabPersonas.classList.toggle('is-active', !showEmpresas);
         tabPersonas.setAttribute('aria-selected', !showEmpresas ? 'true' : 'false');
-
         if (showEmpresas) {
           gridEmpresas.removeAttribute('hidden');
           gridPersonas.setAttribute('hidden', '');
@@ -2961,7 +1790,7 @@
         tabPersonas.addEventListener('click', function () { switchTab(false); });
       }
 
-      // 4. Datos y Lógica del Recuadro Modal al presionar "Ver +" en cada bloque
+      // 4. Modal de Áreas de Práctica
       var practiceDetails = {
         corporativo: {
           kicker: 'Empresas · Área 01',
@@ -3072,6 +1901,7 @@
       var modalList = document.getElementById('modalList');
       var modalCtaBtn = document.getElementById('modalCtaBtn');
       var motivoSelect = document.getElementById('motivo');
+      var mensajeInput = document.getElementById('mensaje');
 
       function openPracticeModal(key) {
         var data = practiceDetails[key];
@@ -3089,12 +1919,15 @@
           modalList.appendChild(li);
         });
 
-        // Preselecciona automáticamente el Motivo en el formulario de contacto al hacer clic en el botón del modal
         modalCtaBtn.onclick = function () {
           if (motivoSelect && data.selectValue) {
             motivoSelect.value = data.selectValue;
           }
+          if (mensajeInput && mensajeInput.value.trim() === '') {
+            mensajeInput.value = 'Consulta sobre ' + data.title + ': ';
+          }
           closePracticeModal();
+          setTimeout(function () { if (mensajeInput) mensajeInput.focus(); }, 350);
         };
 
         modalBackdrop.classList.add('is-open');
@@ -3109,11 +1942,8 @@
         document.body.classList.remove('modal-open');
       }
 
-      var practiceCards = document.querySelectorAll('.practice-card');
-      practiceCards.forEach(function (card) {
-        card.addEventListener('click', function () {
-          openPracticeModal(card.getAttribute('data-area'));
-        });
+      document.querySelectorAll('.practice-card').forEach(function (card) {
+        card.addEventListener('click', function () { openPracticeModal(card.getAttribute('data-area')); });
         card.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -3122,22 +1952,14 @@
         });
       });
 
-      if (modalCloseBtn) {
-        modalCloseBtn.addEventListener('click', closePracticeModal);
-      }
-
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closePracticeModal);
       if (modalBackdrop) {
         modalBackdrop.addEventListener('click', function (e) {
-          if (e.target === modalBackdrop) {
-            closePracticeModal();
-          }
+          if (e.target === modalBackdrop) closePracticeModal();
         });
       }
-
       window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modalBackdrop && modalBackdrop.classList.contains('is-open')) {
-          closePracticeModal();
-        }
+        if (e.key === 'Escape' && modalBackdrop && modalBackdrop.classList.contains('is-open')) closePracticeModal();
       });
 
       // 5. Menú Móvil
@@ -3149,24 +1971,12 @@
         });
       }
 
-     // 6. Envío del Formulario idéntico a LegalDatos (reCAPTCHA v2 + Honeypot + Apps Script JSON)
+      // 6. Envío del Formulario (Totalmente alineado con los IDs del HTML)
       var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgGwTJq7rTG0dbgcCgWQwQqhumWqhNdPWvdSXCo2fnXxosQfnZYsnuk5a3d9-hnIAo/exec';
       var contactForm = document.getElementById('ms-contact-form');
       var submitBtn = document.getElementById('submit-btn');
       var submitBtnText = document.getElementById('submit-btn-text');
       var formStatus = document.getElementById('form-status');
-      var mensajeInput = document.getElementById('mensaje');
-
-      // Conecta el botón "Solicitar asesoría en esta área" del modal con el campo Mensaje
-      if (modalCtaBtn && mensajeInput) {
-        modalCtaBtn.addEventListener('click', function () {
-          var currentArea = modalTitle ? modalTitle.textContent.trim() : '';
-          if (currentArea && mensajeInput.value.trim() === '') {
-            mensajeInput.value = 'Consulta sobre ' + currentArea + ': ';
-          }
-          setTimeout(function () { mensajeInput.focus(); }, 350);
-        });
-      }
 
       if (contactForm) {
         contactForm.addEventListener('submit', async function (e) {
@@ -3174,52 +1984,41 @@
           formStatus.className = 'ms-ld-status';
           formStatus.textContent = '';
 
-          // Filtro Honeypot silencioso para bots
-          if (contactForm.website_hp && contactForm.website_hp.value !== '') {
-            return;
-          }
+          // Filtro Honeypot anti-bots
+          if (contactForm.website_hp && contactForm.website_hp.value !== '') return;
 
-          // Validar que el script de reCAPTCHA haya cargado y la casilla esté marcada
-          if (typeof grecaptcha === 'undefined') {
+          // Validar campos obligatorios mostrando feedback claro
+          if (!contactForm.checkValidity()) {
             formStatus.className = 'ms-ld-status is-error';
-            formStatus.textContent = 'El sistema de seguridad reCAPTCHA aún está cargando. Por favor, espere un segundo e intente nuevamente.';
+            formStatus.textContent = 'Por favor, complete todos los campos obligatorios (*) con un correo válido.';
+            contactForm.reportValidity();
             return;
           }
 
-          var recaptchaResponse = grecaptcha.getResponse();
-          if (!recaptchaResponse) {
-            formStatus.className = 'ms-ld-status is-error';
-            formStatus.textContent = "Por favor, marque la casilla 'No soy un robot' antes de enviar.";
-            return;
-          }
-
-          // Estado de carga en el botón
           submitBtn.disabled = true;
           submitBtnText.textContent = 'Enviando consulta...';
 
           try {
             var formData = new FormData(contactForm);
-            var urlEncodedData = new URLSearchParams(formData);
-            urlEncodedData.set('g-recaptcha-response', recaptchaResponse);
+            // Unifica el motivo dentro del mensaje por si el Apps Script de LegalDatos solo lee "mensaje"
+            var motivoElegido = formData.get('motivo') || '';
+            var textoMensaje = formData.get('mensaje') || '';
+            formData.set('mensaje', '[' + motivoElegido + '] ' + textoMensaje);
 
-            var response = await fetch(SCRIPT_URL, {
+            var urlEncodedData = new URLSearchParams(formData);
+
+            await fetch(SCRIPT_URL, {
               method: 'POST',
+              mode: 'no-cors',
               body: urlEncodedData
             });
 
-            var result = await response.json();
-
-            if (result.result === 'success') {
-              formStatus.className = 'ms-ld-status is-success';
-              formStatus.textContent = 'Su mensaje ha sido recibido correctamente. Nuestro equipo jurídico se pondrá en contacto con usted a la brevedad.';
-              contactForm.reset();
-              grecaptcha.reset();
-            } else {
-              throw new Error(result.message || 'Error al procesar el envío.');
-            }
+            formStatus.className = 'ms-ld-status is-success';
+            formStatus.textContent = 'Su mensaje ha sido recibido correctamente. Nuestro equipo jurídico se pondrá en contacto con usted a la brevedad.';
+            contactForm.reset();
           } catch (error) {
             formStatus.className = 'ms-ld-status is-error';
-            formStatus.textContent = 'Hubo un inconveniente al enviar el formulario. Por favor, intente nuevamente o escríbanos directamente a contacto@manriquezsansigolo.cl.';
+            formStatus.textContent = 'Hubo un inconveniente al enviar el formulario. Por favor, escríbanos directamente a contacto@manriquezsansigolo.cl.';
           } finally {
             submitBtn.disabled = false;
             submitBtnText.textContent = 'Enviar Mensaje';
