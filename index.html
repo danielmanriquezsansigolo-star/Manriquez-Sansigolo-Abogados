@@ -47,6 +47,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Script de Google reCAPTCHA v2 -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
   <!-- =====================================================================
        SCHEMA.ORG JSON-LD (Estudio Jurídico + Socio Director)
@@ -2334,144 +2336,475 @@
       <!-- =====================================================================
            05 / CONTACTO (Diseño Claro Editorial + Formulario con los 5 campos exactos)
            ===================================================================== -->
+      <!-- =====================================================================
+           05 / CONTACTO (Estructura y Herramientas de LegalDatos adaptadas a MS Abogados)
+           ===================================================================== -->
       <style>
-        #contacto.sec-contact-light {
-          background: var(--bg-stone);
+        #contacto.sec-contact-ld {
+          background-color: var(--bg-stone);
           color: var(--ink);
           border-bottom: 1px solid var(--line);
         }
-        #contacto.sec-contact-light .contact-main .t-serif-xl {
+
+        .ms-contact-layout {
+          display: grid;
+          grid-template-columns: 0.85fr 1.15fr;
+          gap: 48px;
+          align-items: start;
+        }
+
+        /* Columna Izquierda: Panel de Datos de Contacto */
+        .ms-channels-panel {
+          background-color: var(--bg-white);
+          border: 1px solid var(--line-strong);
+          border-top: 3px solid var(--navy);
+          padding: 40px 36px;
+          box-shadow: 0 18px 44px rgba(28, 43, 62, 0.04);
+        }
+
+        .ms-panel-subtitle {
+          font-size: 11.5px;
+          font-weight: 500;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--bronze-dark);
+          display: block;
+          margin-bottom: 8px;
+        }
+
+        .ms-channels-panel h3,
+        .ms-form-panel h3 {
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: clamp(28px, 2.6vw, 36px);
+          font-weight: 600;
           color: var(--navy);
+          line-height: 1.15;
+          margin-bottom: 12px;
         }
-        #contacto.sec-contact-light .contact-main .lead {
+
+        .ms-channels-intro {
+          font-size: 15.5px;
           color: var(--text-gray);
+          line-height: 1.65;
+          margin-bottom: 28px;
+          padding-bottom: 24px;
+          border-bottom: 1px solid var(--line);
         }
-        #contacto.sec-contact-light .contact-dl > div {
-          border-top-color: var(--line);
+
+        .ms-channel-list {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 22px;
         }
-        #contacto.sec-contact-light .contact-dl > div:last-child {
-          border-bottom-color: var(--line);
+
+        .ms-channel-item {
+          display: flex;
+          align-items: flex-start;
+          gap: 16px;
         }
-        #contacto.sec-contact-light .contact-dl dt {
+
+        .ms-channel-icon {
+          width: 42px;
+          height: 42px;
+          background-color: var(--bg-ivory);
+          border: 1px solid var(--line-strong);
+          display: grid;
+          place-items: center;
+          color: var(--navy);
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+
+        .ms-channel-label {
+          font-size: 11.5px;
+          font-weight: 500;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--mute);
+          display: block;
+          margin-bottom: 2px;
+        }
+
+        .ms-channel-value {
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: 22px;
+          font-weight: 600;
+          color: var(--navy);
+          line-height: 1.25;
+        }
+
+        .ms-channel-value a {
+          transition: color 0.2s ease;
+        }
+
+        .ms-channel-value a:hover {
           color: var(--bronze-dark);
         }
-        #contacto.sec-contact-light .contact-dl dd {
+
+        .ms-channel-sub {
+          font-size: 13.5px;
+          color: var(--text-gray);
+          margin-top: 3px;
+        }
+
+        .ms-channels-note {
+          margin-top: 32px;
+          background-color: var(--bg-ivory);
+          padding: 20px 22px;
+          border-left: 3px solid var(--bronze);
+        }
+
+        .ms-channels-note h4 {
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: 20px;
+          font-weight: 600;
           color: var(--navy);
-          font-weight: 400;
+          margin-bottom: 6px;
         }
-        #contacto.sec-contact-light .contact-form-wrap {
-          background: var(--bg-white);
-          border: 1px solid var(--line);
-          border-top: 3px solid var(--navy);
-          box-shadow: 0 20px 50px rgba(28, 43, 62, 0.05);
+
+        .ms-channels-note p {
+          font-size: 14px;
+          color: var(--text-gray);
+          line-height: 1.6;
         }
-        #contacto.sec-contact-light .form-field label {
+
+        /* Columna Derecha: Formulario idéntico a LegalDatos */
+        .ms-form-panel {
+          background-color: var(--bg-white);
+          border: 1px solid var(--line-strong);
+          border-top: 3px solid var(--bronze);
+          padding: 44px 44px 40px;
+          box-shadow: 0 18px 44px rgba(28, 43, 62, 0.04);
+        }
+
+        .ms-form-lead {
+          font-size: 15.5px;
+          color: var(--text-gray);
+          margin-bottom: 28px;
+          padding-bottom: 20px;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .ms-ld-form {
+          display: flex;
+          flex-direction: column;
+          gap: 22px;
+        }
+
+        .ms-form-row-two {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+
+        .ms-field-group {
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+
+        .ms-field-group label {
+          font-size: 13.5px;
+          font-weight: 500;
+          letter-spacing: 0.04em;
           color: var(--navy);
         }
-        #contacto.sec-contact-light .form-field input,
-        #contacto.sec-contact-light .form-field select {
+
+        .ms-field-group label .req {
+          color: var(--bronze-dark);
+          margin-left: 2px;
+        }
+
+        .ms-form-control {
+          width: 100%;
+          font-family: inherit;
+          font-size: 15.5px;
           color: var(--ink);
-          border-bottom: 1px solid var(--line-strong);
+          background-color: var(--bg-ivory);
+          border: 1px solid var(--line-strong);
+          padding: 13px 15px;
+          transition: border-color 0.2s ease, background-color 0.2s ease;
+          border-radius: 0;
         }
-        #contacto.sec-contact-light .form-field select option {
-          background: var(--bg-white);
-          color: var(--ink);
+
+        .ms-form-control:focus {
+          outline: none;
+          border-color: var(--navy);
+          background-color: var(--bg-white);
         }
-        #contacto.sec-contact-light .form-field input:focus,
-        #contacto.sec-contact-light .form-field select:focus {
-          border-bottom-color: var(--bronze-dark);
-        }
-        #contacto.sec-contact-light .form-field input::placeholder {
+
+        .ms-form-control::placeholder {
           color: var(--mute);
-          opacity: 0.7;
+          opacity: 0.75;
         }
-        #contacto.sec-contact-light .form-status {
+
+        textarea.ms-form-control {
+          min-height: 135px;
+          resize: vertical;
+          line-height: 1.6;
+        }
+
+        .ms-recaptcha-wrapper {
+          display: flex;
+          align-items: center;
+          min-height: 78px;
+        }
+
+        .ms-privacy-clause {
+          background-color: var(--bg-ivory);
+          border: 1px solid var(--line);
+          padding: 14px 16px;
+          font-size: 13px;
+          color: var(--text-gray);
+          line-height: 1.58;
+        }
+
+        .ms-privacy-clause strong {
           color: var(--navy);
+          font-weight: 500;
+        }
+
+        .ms-submit-row {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 4px;
+        }
+
+        .ms-btn-submit {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          background-color: var(--navy);
+          color: #FFFFFF;
+          font-family: inherit;
+          font-size: 12.5px;
+          font-weight: 500;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          padding: 17px 32px;
+          border: 1px solid var(--navy);
+          cursor: pointer;
+          transition: background-color 0.24s ease, border-color 0.24s ease, opacity 0.2s ease;
+          width: 100%;
+        }
+
+        .ms-btn-submit:hover {
+          background-color: var(--bronze-dark);
+          border-color: var(--bronze-dark);
+        }
+
+        .ms-btn-submit:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
+        }
+
+        .ms-security-note {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 13px;
+          color: var(--mute);
+        }
+
+        .ms-security-note svg {
+          color: var(--bronze-dark);
+          flex-shrink: 0;
+        }
+
+        .ms-ld-status {
+          display: none;
+          padding: 16px 18px;
+          font-size: 14.5px;
+          font-weight: 500;
+          line-height: 1.5;
+        }
+
+        .ms-ld-status.is-success {
+          display: block;
+          background-color: #ecfdf5;
+          border: 1px solid #10b981;
+          color: #065f46;
+        }
+
+        .ms-ld-status.is-error {
+          display: block;
+          background-color: #fef2f2;
+          border: 1px solid #ef4444;
+          color: #991b1b;
+        }
+
+        @media (max-width: 980px) {
+          .ms-contact-layout {
+            grid-template-columns: 1fr;
+            gap: 36px;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .ms-form-row-two {
+            grid-template-columns: 1fr;
+          }
+          .ms-channels-panel,
+          .ms-form-panel {
+            padding: 28px 22px;
+          }
         }
       </style>
 
-      <section class="sec sec-contact-light" id="contacto" aria-labelledby="h-contacto">
+      <section class="sec sec-contact-ld" id="contacto" aria-labelledby="h-contacto">
         <div class="wrap">
           <div class="sec-head rv">
             <span class="num" aria-hidden="true">05</span>
             <h2 class="label" id="h-contacto">Contacto</h2>
           </div>
 
-          <div class="grid contact-grid rv">
-            <div class="contact-main">
-              <p class="t-serif-xl">Conversemos.</p>
-              <p class="lead">
-                Complete sus datos y el motivo de su requerimiento para coordinar una reunión directamente con el socio director de nuestra firma.
+          <div class="ms-contact-layout rv">
+            <!-- Columna Izquierda: Datos de Contacto -->
+            <aside class="ms-channels-panel" aria-labelledby="datos-contacto-heading">
+              <span class="ms-panel-subtitle">Comunicación Directa</span>
+              <h3 id="datos-contacto-heading">Datos de contacto</h3>
+              <p class="ms-channels-intro">
+                Puede escribirnos o llamarnos directamente en nuestro horario hábil. Atendemos de manera presencial y telemática a empresas y clientes particulares en todo Chile.
               </p>
 
-              <dl class="contact-dl">
-                <div>
-                  <dt>Correo electrónico</dt>
-                  <dd><a href="mailto:contacto@manriquezsansigolo.cl">contacto@manriquezsansigolo.cl</a></dd>
-                </div>
-                <div>
-                  <dt>Cobertura</dt>
-                  <dd>Santiago y representación en todo Chile</dd>
-                </div>
-                <div>
-                  <dt>Horario de atención</dt>
-                  <dd>Lunes a Viernes · 09:00 a 18:30 hrs.</dd>
-                </div>
-              </dl>
-            </div>
+              <ul class="ms-channel-list">
+                <!-- Email -->
+                <li class="ms-channel-item">
+                  <div class="ms-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ms-channel-label">Email</span>
+                    <div class="ms-channel-value">
+                      <a href="mailto:contacto@manriquezsansigolo.cl">contacto@manriquezsansigolo.cl</a>
+                    </div>
+                    <div class="ms-channel-sub">Canal oficial para consultas y solicitudes de propuestas</div>
+                  </div>
+                </li>
 
-            <div class="contact-form-wrap">
-              <form id="msContactForm" novalidate>
-                <!-- Campo señuelo anti-spam -->
+                <!-- Teléfono -->
+                <li class="ms-channel-item">
+                  <div class="ms-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ms-channel-label">Teléfono</span>
+                    <div class="ms-channel-value">
+                      <a href="tel:+56968434272">+56 9 6843 4272</a>
+                    </div>
+                    <div class="ms-channel-sub">Atención telefónica y coordinación de reuniones</div>
+                  </div>
+                </li>
+
+                <!-- Ubicación -->
+                <li class="ms-channel-item">
+                  <div class="ms-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ms-channel-label">Ubicación</span>
+                    <div class="ms-channel-value">Santiago</div>
+                    <div class="ms-channel-sub">Región Metropolitana y representación en todo Chile</div>
+                  </div>
+                </li>
+
+                <!-- Horario -->
+                <li class="ms-channel-item">
+                  <div class="ms-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="ms-channel-label">Horario</span>
+                    <div class="ms-channel-value">Lunes a Viernes 9:00 - 18:30</div>
+                    <div class="ms-channel-sub">Días hábiles</div>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="ms-channels-note">
+                <h4>¿Cómo es la primera reunión?</h4>
+                <p>
+                  Coordinamos una sesión inicial con el socio director para conocer la realidad operativa de su empresa o requerimiento particular, evaluar contingencias y entregarle una propuesta de trabajo clara y estructurada.
+                </p>
+              </div>
+            </aside>
+
+            <!-- Columna Derecha: Formulario idéntico a LegalDatos -->
+            <div class="ms-form-panel">
+              <span class="ms-panel-subtitle">Solicitud de Asesoría</span>
+              <h3>Formulario de contacto</h3>
+              <p class="ms-form-lead">
+                Complete sus datos y descríbanos brevemente su requerimiento jurídico. Nos pondremos en contacto con usted a la brevedad.
+              </p>
+
+              <form id="ms-contact-form" class="ms-ld-form">
+                <!-- Honeypot oculto anti-bots -->
                 <div class="hp-field" aria-hidden="true">
-                  <label for="website_url">No completar este campo</label>
-                  <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                  <label for="website_hp">Deje este campo en blanco</label>
+                  <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
                 </div>
 
-                <div class="form-grid">
-                  <!-- 1. Nombre -->
-                  <div class="form-field">
-                    <label for="nombre">Nombre *</label>
-                    <input type="text" id="nombre" name="nombre" required placeholder="Nombre y Apellido">
+                <div class="ms-field-group">
+                  <label for="nombre">Nombre <span class="req">*</span></label>
+                  <input type="text" id="nombre" name="nombre" class="ms-form-control" placeholder="Su nombre completo y empresa" required autocomplete="name" />
+                </div>
+
+                <div class="ms-form-row-two">
+                  <div class="ms-field-group">
+                    <label for="email">Email <span class="req">*</span></label>
+                    <input type="email" id="email" name="email" class="ms-form-control" placeholder="nombre@empresa.cl" required autocomplete="email" />
                   </div>
 
-                  <!-- 2. Empresa -->
-                  <div class="form-field">
-                    <label for="empresa">Empresa *</label>
-                    <input type="text" id="empresa" name="empresa" required placeholder="Nombre de su empresa o particular">
-                  </div>
-
-                  <!-- 3. Teléfono -->
-                  <div class="form-field">
-                    <label for="telefono">Teléfono *</label>
-                    <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 ...">
-                  </div>
-
-                  <!-- 4. Correo -->
-                  <div class="form-field">
-                    <label for="correo">Correo *</label>
-                    <input type="email" id="correo" name="correo" required placeholder="nombre@empresa.cl">
-                  </div>
-
-                  <!-- 5. Motivo -->
-                  <div class="form-field full">
-                    <label for="motivo">Motivo *</label>
-                    <select id="motivo" name="motivo" required>
-                      <option value="Derecho Corporativo">Derecho Corporativo</option>
-                      <option value="Datos Personales">Datos Personales</option>
-                      <option value="Laboral">Laboral</option>
-                      <option value="Civil">Civil</option>
-                    </select>
+                  <div class="ms-field-group">
+                    <label for="telefono">Teléfono <span class="req">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" class="ms-form-control" placeholder="+56 9 1234 5678" required autocomplete="tel" />
                   </div>
                 </div>
 
-                <div class="form-actions">
-                  <button type="submit" class="btn btn-navy" id="submitBtn">
-                    <span id="submitText">Enviar solicitud</span>
-                    <span class="arw" aria-hidden="true"></span>
+                <div class="ms-field-group">
+                  <label for="mensaje">Mensaje <span class="req">*</span></label>
+                  <textarea id="mensaje" name="mensaje" class="ms-form-control" placeholder="Indíquenos en qué podemos ayudarle (Derecho Corporativo, Planes Mensuales, Compliance de Datos Personales, Laboral, Marcas o Asuntos Civiles)..." required></textarea>
+                </div>
+
+                <div class="ms-privacy-clause">
+                  <strong>Información sobre el tratamiento de sus datos:</strong> Los datos personales proporcionados en este formulario serán tratados por Manríquez Sansigolo Abogados exclusivamente con la finalidad de responder su consulta y preparar la propuesta de servicios jurídicos solicitada (medidas precontractuales conforme al Art. 13 letra c de la Ley 21.719).
+                </div>
+
+                <!-- Google reCAPTCHA v2 -->
+                <div class="ms-recaptcha-wrapper">
+                  <div class="g-recaptcha" data-sitekey="6LeokxIuAAAAABl4X8Rana-H6BCuMD0jicM9DYn3"></div>
+                </div>
+
+                <div class="ms-submit-row">
+                  <button type="submit" id="submit-btn" class="ms-btn-submit">
+                    <span id="submit-btn-text">Enviar Mensaje</span>
+                    <span aria-hidden="true">→</span>
                   </button>
-                  <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+                  <div class="ms-security-note">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>Tu mensaje será enviado de forma segura a nuestros servidores.</span>
+                  </div>
                 </div>
+
+                <div id="form-status" class="ms-ld-status" role="status" aria-live="polite"></div>
               </form>
             </div>
           </div>
@@ -2816,56 +3149,81 @@
         });
       }
 
-      // 6. Envío del Formulario a Google Apps Script (Nombre, Empresa, Teléfono, Correo, Motivo)
-      var form = document.getElementById('msContactForm');
-      var submitBtn = document.getElementById('submitBtn');
-      var submitText = document.getElementById('submitText');
-      var formStatus = document.getElementById('formStatus');
+     // 6. Envío del Formulario idéntico a LegalDatos (reCAPTCHA v2 + Honeypot + Apps Script JSON)
+      var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzgGwTJq7rTG0dbgcCgWQwQqhumWqhNdPWvdSXCo2fnXxosQfnZYsnuk5a3d9-hnIAo/exec';
+      var contactForm = document.getElementById('ms-contact-form');
+      var submitBtn = document.getElementById('submit-btn');
+      var submitBtnText = document.getElementById('submit-btn-text');
+      var formStatus = document.getElementById('form-status');
+      var mensajeInput = document.getElementById('mensaje');
 
-      var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/REEMPLAZAR_POR_TU_ID_DE_APPS_SCRIPT/exec';
+      // Conecta el botón "Solicitar asesoría en esta área" del modal con el campo Mensaje
+      if (modalCtaBtn && mensajeInput) {
+        modalCtaBtn.addEventListener('click', function () {
+          var currentArea = modalTitle ? modalTitle.textContent.trim() : '';
+          if (currentArea && mensajeInput.value.trim() === '') {
+            mensajeInput.value = 'Consulta sobre ' + currentArea + ': ';
+          }
+          setTimeout(function () { mensajeInput.focus(); }, 350);
+        });
+      }
 
-      if (form) {
-        form.addEventListener('submit', function (e) {
+      if (contactForm) {
+        contactForm.addEventListener('submit', async function (e) {
           e.preventDefault();
+          formStatus.className = 'ms-ld-status';
+          formStatus.textContent = '';
 
-          if (form.website_url && form.website_url.value !== '') return;
-
-          if (!form.checkValidity()) {
-            formStatus.textContent = 'Por favor complete todos los campos solicitados (*).';
+          // Filtro Honeypot silencioso para bots
+          if (contactForm.website_hp && contactForm.website_hp.value !== '') {
             return;
           }
 
+          // Validar que el script de reCAPTCHA haya cargado y la casilla esté marcada
+          if (typeof grecaptcha === 'undefined') {
+            formStatus.className = 'ms-ld-status is-error';
+            formStatus.textContent = 'El sistema de seguridad reCAPTCHA aún está cargando. Por favor, espere un segundo e intente nuevamente.';
+            return;
+          }
+
+          var recaptchaResponse = grecaptcha.getResponse();
+          if (!recaptchaResponse) {
+            formStatus.className = 'ms-ld-status is-error';
+            formStatus.textContent = "Por favor, marque la casilla 'No soy un robot' antes de enviar.";
+            return;
+          }
+
+          // Estado de carga en el botón
           submitBtn.disabled = true;
-          submitText.textContent = 'Enviando...';
-          formStatus.textContent = '';
+          submitBtnText.textContent = 'Enviando consulta...';
 
-          var payload = {
-            fecha: new Date().toISOString(),
-            nombre: form.nombre.value.trim(),
-            empresa: form.empresa.value.trim(),
-            telefono: form.telefono.value.trim(),
-            correo: form.correo.value.trim(),
-            motivo: form.motivo.value,
-            origen: window.location.href
-          };
+          try {
+            var formData = new FormData(contactForm);
+            var urlEncodedData = new URLSearchParams(formData);
+            urlEncodedData.set('g-recaptcha-response', recaptchaResponse);
 
-          fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          })
-          .then(function () {
-            form.reset();
+            var response = await fetch(SCRIPT_URL, {
+              method: 'POST',
+              body: urlEncodedData
+            });
+
+            var result = await response.json();
+
+            if (result.result === 'success') {
+              formStatus.className = 'ms-ld-status is-success';
+              formStatus.textContent = 'Su mensaje ha sido recibido correctamente. Nuestro equipo jurídico se pondrá en contacto con usted a la brevedad.';
+              contactForm.reset();
+              grecaptcha.reset();
+            } else {
+              throw new Error(result.message || 'Error al procesar el envío.');
+            }
+          } catch (error) {
+            formStatus.className = 'ms-ld-status is-error';
+            formStatus.textContent = 'Hubo un inconveniente al enviar el formulario. Por favor, intente nuevamente o escríbanos directamente a contacto@manriquezsansigolo.cl.';
+          } finally {
             submitBtn.disabled = false;
-            submitText.textContent = 'Enviar solicitud';
-            formStatus.textContent = 'Recibido. Nos pondremos en contacto a la brevedad.';
-          })
-          .catch(function () {
-            submitBtn.disabled = false;
-            submitText.textContent = 'Enviar solicitud';
-            formStatus.textContent = 'Hubo un inconveniente al enviar. Por favor escríbanos a contacto@manriquezsansigolo.cl';
-          });
+            submitBtnText.textContent = 'Enviar Mensaje';
+          }
         });
       }
     })();
